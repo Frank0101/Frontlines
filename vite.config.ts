@@ -1,11 +1,11 @@
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  // Percorsi relativi: il gioco funziona sia alla radice di un dominio sia in una
-  // sottocartella (es. GitHub Pages: https://<utente>.github.io/Frontlines/).
+  // Relative paths: the game works both at a domain root and in a subfolder
+  // (e.g. GitHub Pages: https://<user>.github.io/Frontlines/).
   base: './',
   build: {
-    // Phaser da solo pesa ~1.3 MB: alziamo la soglia per non avere l'avviso a ogni build.
+    // Phaser alone is ~1.3 MB: raise the limit to avoid the warning on every build.
     chunkSizeWarningLimit: 2000,
   },
 });

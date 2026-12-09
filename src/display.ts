@@ -1,16 +1,16 @@
 import Phaser from 'phaser';
 
-/** Dimensioni logiche del gioco: tutte le coordinate delle scene usano questo spazio. */
+/** Logical game size: all scene coordinates use this space. */
 export const GAME_WIDTH = 1280;
 export const GAME_HEIGHT = 720;
 
-/** Limite alla densità di pixel, per non appesantire il rendering su schermi molto densi. */
+/** Pixel density cap, to keep rendering light on very dense screens. */
 const MAX_DPR = 2;
 
 /**
- * Adatta la canvas alla finestra mantenendo le proporzioni 16:9, con una
- * risoluzione interna pari ai pixel fisici che occupa sullo schermo.
- * Così il browser non deve mai ingrandire o rimpicciolire l'immagine (= niente sgranature).
+ * Fits the canvas to the window keeping the 16:9 aspect ratio, with an internal
+ * resolution equal to the physical pixels it occupies on screen.
+ * This way the browser never has to scale the image (= no blurriness).
  */
 export function fitToWindow(game: Phaser.Game) {
   const apply = () => {
@@ -21,7 +21,7 @@ export function fitToWindow(game: Phaser.Game) {
     const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), MAX_DPR);
     const fit = Math.min(parent.clientWidth / GAME_WIDTH, parent.clientHeight / GAME_HEIGHT);
 
-    // Dimensione a schermo (pixel CSS) e risoluzione interna (pixel fisici).
+    // On-screen size (CSS pixels) and internal resolution (physical pixels).
     const cssWidth = Math.floor(GAME_WIDTH * fit);
     const cssHeight = Math.floor(GAME_HEIGHT * fit);
     const width = Math.round(cssWidth * dpr);
@@ -37,7 +37,7 @@ export function fitToWindow(game: Phaser.Game) {
   else game.events.once(Phaser.Core.Events.READY, apply);
 
   window.addEventListener('resize', apply);
-  // Cambio di densità (es. finestra spostata su un monitor esterno).
+  // Pixel density change (e.g. window moved to an external monitor).
   const watchDpr = () => {
     matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`).addEventListener(
       'change',
@@ -52,9 +52,9 @@ export function fitToWindow(game: Phaser.Game) {
 }
 
 /**
- * Da chiamare all'inizio di create() in ogni scena.
- * Imposta lo zoom della camera in modo che la scena lavori sempre in
- * GAME_WIDTH × GAME_HEIGHT, e disegna i testi alla risoluzione reale dello schermo.
+ * Call at the start of create() in every scene.
+ * Sets the camera zoom so the scene always works in GAME_WIDTH × GAME_HEIGHT,
+ * and renders text at the screen's real resolution.
  */
 export function setupHiDpiCamera(scene: Phaser.Scene) {
   const getZoom = () => scene.scale.width / GAME_WIDTH;

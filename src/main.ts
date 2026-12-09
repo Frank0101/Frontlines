@@ -9,7 +9,7 @@ const game = new Phaser.Game({
   height: GAME_HEIGHT,
   backgroundColor: '#1d2330',
   scale: {
-    // Il ridimensionamento lo gestisce fitToWindow, alla risoluzione reale dello schermo.
+    // Resizing is handled by fitToWindow, at the screen's real resolution.
     mode: Phaser.Scale.NONE,
     autoCenter: Phaser.Scale.CENTER_BOTH,
   },

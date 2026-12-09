@@ -1,27 +1,30 @@
 # Frontlines
 
-Gioco per browser realizzato con [Phaser 4](https://phaser.io), Vite e TypeScript.
+Browser game built with [Phaser 4](https://phaser.io), Vite and TypeScript.
 
-## Comandi
+- **Production:** https://frank0101.github.io/Frontlines/ (deployed automatically on every push to `master`)
+- **Local:** http://localhost:5173 (after `npm run dev`)
+
+## Commands
 
 ```bash
-npm install          # installa le dipendenze
-npm run dev          # server di sviluppo con ricarica automatica
-npm run build        # controllo dei tipi + build di produzione in dist/
-npm run preview      # prova in locale la build di produzione
-npm run format       # formatta il codice con Prettier
+npm install          # install dependencies
+npm run dev          # dev server with hot reload
+npm run build        # type check + production build into dist/
+npm run preview      # serve the production build locally
+npm run format       # format the code with Prettier
 ```
 
-## Struttura
+## Structure
 
 ```
-index.html            pagina che ospita il gioco
-public/               file statici (immagini, audio…) serviti così come sono
+index.html            page hosting the game
+public/               static files (images, audio…) served as-is
 src/
-  main.ts             configurazione e avvio di Phaser
-  display.ts          adattamento alla finestra e schermi ad alta densità (Retina)
-  scenes/             una classe per ogni scena del gioco
+  main.ts             Phaser configuration and startup
+  display.ts          window fitting and high-DPI (Retina) rendering
+  scenes/             one class per game scene
 ```
 
-Le scene lavorano in coordinate logiche 1280×720 (`GAME_WIDTH` × `GAME_HEIGHT`).
-Ogni scena deve chiamare `setupHiDpiCamera(this)` all'inizio di `create()`.
+Scenes work in logical 1280×720 coordinates (`GAME_WIDTH` × `GAME_HEIGHT`).
+Every scene must call `setupHiDpiCamera(this)` at the start of `create()`.
