@@ -2,7 +2,7 @@
 
 Browser game built with [Phaser 4](https://phaser.io), Vite and TypeScript.
 
-- **Production:** https://frank0101.github.io/Frontlines/ (deployed automatically on every push to `master`)
+- **GitHub Pages:** https://frank0101.github.io/Frontlines
 - **Local:** http://localhost:5173 (after `npm run dev`)
 
 ## Commands
