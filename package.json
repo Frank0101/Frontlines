@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "check": "npm run format:check && npm run build",
     "preview": "vite preview",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

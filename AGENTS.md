@@ -1,70 +1,45 @@
 # AGENTS.md
 
-Instructions for AI agents (and humans) working on Frontlines, a browser game built with
-Phaser 4, Vite and TypeScript.
+Start here when working on Frontlines. [README.md](README.md) is the map of the
+Phaser, Vite and TypeScript project.
 
-## Workflow: ADR first, then code
+## Before changing anything
 
-This project follows an ADR-driven workflow. Decisions are agreed and written down
-before any code is written.
+- When the user is exploring options, discuss only. Do not edit files or install
+  dependencies until asked to proceed.
+- Before implementation, read the ticket, the relevant accepted ADRs and the affected
+  specs. If the request contradicts an accepted ADR, stop and propose a replacement.
+- Keep the work within the approved scope. Write all repository text in English.
 
-1. **Discuss.** When the user asks questions or explores options, answer and discuss.
-   Do not create or modify files, install packages or run setup while discussing.
-2. **Draft an ADR.** When a decision takes shape, write it as a new ADR with status
-   `Draft`. The user reviews it and asks for changes.
-3. **Implement.** Only when the user explicitly says to proceed, set the ADR to
-   `Accepted` and implement exactly what it describes, nothing more.
-4. **Close.** Commit the code together with the ADR and reference it in the commit
-   message (e.g. `Add save system (ADR-0002)`).
+## Which record to use
 
-**Never write code that is not covered by an `Accepted` ADR and an explicit go-ahead
-from the user.**
+| Change                                                                                | Record                                                                                                                                                                      |
+| ------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Durable architectural decision or new cross-cutting constraint                        | Draft an [ADR](docs/adr/0000-template.md) at `docs/adr/NNNN-short-title.md`. Use the next unused number. Get maintainer approval before implementing the decision.          |
+| New or changed observable behaviour                                                   | Add or update a [spec](docs/specs/_template.md) in `docs/specs/`. State what should happen in verifiable cases. Land the spec with the implementation and its verification. |
+| Bug that restores already agreed behaviour, or internal refactor with no new decision | Use the ticket. Add a regression check where applicable; link the existing spec when there is one. No new ADR or spec by default.                                           |
+| Multi-step work that needs coordination                                               | Keep the temporary plan in the ticket or PR. The plan is not a lasting source of rules.                                                                                     |
 
-## Read the ADRs before writing code
+An ADR records **why** a decision was made; a spec owns **what** the player should
+observe. Link between them instead of duplicating rules. Keep accepted ADRs as
+history; use a new ADR to supersede a decision. The foundation ADR still applies
+except for workflow rules replaced by [ADR-0002](docs/adr/0002-agent-first-workflow.md).
 
-Before changing any code, read the ADRs in [`docs/adr/`](docs/adr/) that concern the
-area you are touching, and follow them. If the change you need would contradict an
-`Accepted` ADR, stop and propose a new ADR that supersedes it instead of working around
-it.
+## Before opening a PR
 
-## ADR rules
-
-- **Location and naming:** `docs/adr/NNNN-short-title.md`, numbered sequentially
-  (`0001`, `0002`, …). Numbers are never reused.
-- **Format:** Michael Nygard's: a title (`# ADR-NNNN: Title`), status and date, then
-  `## Context`, `## Decision`, `## Consequences`.
-- **Status:**
-  - `Draft`: under discussion, can change freely.
-  - `Accepted`: the user gave the go-ahead and it is being, or has been, implemented.
-    An ADR that only documents decisions already implemented is `Accepted` from the
-    start.
-  - `Superseded by ADR-NNNN`: replaced by a later decision.
-  - `Rejected`: discarded; add one line saying why, and keep the file.
-- **Changes:** an `Accepted` ADR may be amended, after asking the user, only while its
-  implementation is still in progress. Once the work is committed, the ADR is frozen:
-  any change goes through a new ADR that supersedes it.
+- Use `npm ci`, then `npm run check`; CI calls the same command. For player-facing
+  changes, also verify the relevant spec cases and record the evidence in the PR.
+- When adding a guard or regression test, show that it fails for the intended
+  reason when the protected behaviour is deliberately broken, then restore the fix.
+  Do not weaken a check to make it pass.
+- Use the [PR template](.github/pull_request_template.md). Link the ADR and spec,
+  or say why each is not needed. If the PR changes a check or weakens coverage,
+  call it out separately for maintainer review.
+- Work on a branch and open a PR when authorised. Do not push directly to
+  `master` or merge on the maintainer's behalf; pushes to `master` deploy the game.
 
 ## Project conventions
 
-See [ADR-0001](docs/adr/0001-project-foundation.md) for the full rationale.
-
-- **Language:** everything written in the repository (code, comments, docs, ADRs, commit
-  messages) is in English, even when the conversation with the user is not.
-- **Branching:** commit directly on `master`. Create branches only when the user asks.
-- **Commits and pushes:** only when the user asks.
-- **Before committing:** run `npm run format` and make sure `npm run build` passes. Every
-  push to `master` deploys to production
-  (https://frank0101.github.io/Frontlines/).
-- **Scenes:** work in logical 1280×720 coordinates (`GAME_WIDTH` × `GAME_HEIGHT`) and call
-  `setupHiDpiCamera(this)` at the start of `create()`.
-- **Assets:** files loaded by Phaser go in `public/`.
-
-## Commands
-
-```bash
-npm run dev           # dev server at http://localhost:5173
-npm run build         # type check + production build into dist/
-npm run preview       # serve the production build locally
-npm run format        # format everything with Prettier
-npm run format:check  # check formatting without changing files
-```
+- Keep scene coordinates in the logical game space and call `setupHiDpiCamera(this)`
+  first in `create()`. See the [foundation ADR](docs/adr/0001-project-foundation.md).
+- Put assets loaded by Phaser under `public/`.

@@ -8,9 +8,10 @@ Browser game built with [Phaser 4](https://phaser.io), Vite and TypeScript.
 ## Commands
 
 ```bash
-npm install          # install dependencies
+npm ci               # install from the lockfile
 npm run dev          # dev server with hot reload
 npm run build        # type check + production build into dist/
+npm run check        # formatting, type check and production build (same as PR CI)
 npm run preview      # serve the production build locally
 npm run format       # format the code with Prettier
 ```
@@ -28,3 +29,7 @@ src/
 
 Scenes work in logical 1280×720 coordinates (`GAME_WIDTH` × `GAME_HEIGHT`).
 Every scene must call `setupHiDpiCamera(this)` at the start of `create()`.
+
+## Contributing
+
+Start with [AGENTS.md](AGENTS.md) for the workflow, decision records and gameplay specs.
